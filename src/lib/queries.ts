@@ -98,6 +98,13 @@ export const listModuleTitles = cache(async () => {
   );
 });
 
+/** Titres des chapitres de tous les parcours (recherche du catalogue). */
+export const listChapterTitles = cache(async () => {
+  return query<{ parcours_id: number; title: string }>(
+    "SELECT m.parcours_id, c.title FROM chapters c JOIN modules m ON m.id = c.module_id JOIN parcours p ON p.id = m.parcours_id WHERE p.status <> 'hidden'",
+  );
+});
+
 export const getPlatformStats = cache(async () => {
   return queryOne<{ chapters: number; sections: number; questions: number; minutes: number; exercises: number; sketchnotes: number }>(
     `WITH ch AS (

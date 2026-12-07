@@ -454,6 +454,154 @@ kbd {
 }
 
 /* ------------------------------------------------------------------
+   Notes manuscrites illustrées d'un parcours (page de cahier à lignes)
+   ------------------------------------------------------------------ */
+:root,
+.force-light {
+  --nb-paper: #fdfcf6;
+  --nb-rule: #c9dcef;
+  --nb-margin-line: #e8a3a3;
+  --nb-ink: #2b2a27;
+  --nb-muted: #6f6e68;
+  --nb-title: #0c447c;
+  --nb-blue: #185fa5;
+  --nb-violet: #534ab7;
+  --nb-pink: #993556;
+  --nb-red: #a32d2d;
+  --nb-green: #3b6d11;
+  --nb-amber: #ba7517;
+  --nb-project: #854f0b;
+  --nb-hl: #fde68a;
+  --nb-hl-blue: #bfe3f7;
+  --nb-hl-pink: #f4c0d1;
+  --nb-box: rgba(250, 238, 218, 0.65);
+  --nb-box-ink: #412402;
+  --nb-postit: #ffffff;
+}
+
+.dark {
+  --nb-paper: #1d2a1b;
+  --nb-rule: rgba(133, 183, 235, 0.16);
+  --nb-margin-line: rgba(240, 149, 149, 0.45);
+  --nb-ink: #eef1ea;
+  --nb-muted: #a9b3a5;
+  --nb-title: #9cc6ef;
+  --nb-blue: #85b7eb;
+  --nb-violet: #afa9ec;
+  --nb-pink: #ed93b1;
+  --nb-red: #f09595;
+  --nb-green: #97c459;
+  --nb-amber: #ef9f27;
+  --nb-project: #fac775;
+  --nb-hl: rgba(225, 188, 41, 0.38);
+  --nb-hl-blue: rgba(76, 134, 168, 0.45);
+  --nb-hl-pink: rgba(212, 83, 126, 0.4);
+  --nb-box: rgba(186, 117, 23, 0.18);
+  --nb-box-ink: #fae7c4;
+  --nb-postit: #263524;
+}
+
+.notebook {
+  --nb-gutter: 3rem;
+  position: relative;
+  margin: 0;
+  padding: 0.875rem 1rem 2.25rem calc(var(--nb-gutter) + 0.75rem);
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--nb-paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--nb-rule) 29px, var(--nb-rule) 30px);
+  box-shadow: var(--shadow-pop);
+  color: var(--nb-ink);
+  font-family: "Kalam", "Caveat Variable", "Segoe Print", cursive;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 30px;
+  overflow-wrap: anywhere;
+}
+.notebook::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--nb-gutter);
+  border-left: 1.5px solid var(--nb-margin-line);
+}
+@media (min-width: 640px) {
+  .notebook { --nb-gutter: 4rem; padding-right: 1.5rem; }
+}
+.nb-header { margin-bottom: 30px; }
+.nb-heading { font-size: 28px; line-height: 40px; color: var(--nb-title); }
+.nb-split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0 0.75rem; }
+.nb-split > :first-child { flex: 1 1 18rem; min-width: 0; }
+.nb-baseline { align-items: baseline; }
+.nb-module { position: relative; }
+.nb-margin {
+  position: absolute;
+  left: calc(-1 * var(--nb-gutter) - 0.75rem);
+  width: var(--nb-gutter);
+  text-align: center;
+  font-size: 13px;
+  color: var(--nb-muted);
+}
+.nb-title {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--nb-title);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+.nb-title-aside { text-decoration: none; display: inline-block; }
+.nb-line { margin: 0; }
+.nb-indent { padding-left: 1.125rem; }
+.nb-letter { color: var(--nb-muted); }
+.nb-aside { color: var(--nb-muted); font-size: 14px; font-weight: 300; }
+.nb-project { color: var(--nb-project); }
+.nb-warning { color: var(--nb-red); }
+.nb-hl { background: var(--nb-hl); color: inherit; padding: 0 3px; border-radius: 2px; }
+.nb-hl-blue { background: var(--nb-hl-blue); }
+.nb-hl-pink { background: var(--nb-hl-pink); }
+.nb-strike { color: var(--nb-muted); }
+.nb-underline { text-underline-offset: 4px; }
+.nb-inline-doodle { padding-left: 1.125rem; max-width: 100%; }
+.nb-side-doodle { flex: 0 0 auto; padding-top: 30px; max-width: 100%; }
+.nb-postit {
+  margin-top: 10px;
+  border: 1.5px solid var(--nb-ink);
+  border-radius: 6px 12px 6px 10px;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 20px;
+  background: var(--nb-postit);
+}
+.nb-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; padding: 3px 0; line-height: 22px; font-size: 14px; }
+.nb-flow-step { display: inline-flex; align-items: center; }
+.nb-flow-arrow { padding: 0 6px; }
+.nb-flow-box { border: 1.5px solid var(--nb-ink); border-radius: 5px 8px 5px 7px; padding: 0 8px; }
+.nb-flow-last { border-color: var(--nb-amber); color: var(--nb-project); }
+.nb-footer { margin-top: 30px; }
+.nb-remember {
+  border: 2px solid var(--nb-project);
+  border-radius: 6px 14px 8px 12px;
+  padding: 0 12px;
+  color: var(--nb-box-ink);
+  background: var(--nb-box);
+}
+.nb-signoff {
+  text-align: right;
+  font-family: "Caveat Variable", cursive;
+  font-size: 24px;
+  color: var(--nb-red);
+}
+.nb-pageno {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.25rem;
+  font-size: 13px;
+  color: var(--nb-muted);
+}
+
+/* ------------------------------------------------------------------
    Attestation de fin de parcours (A4 paysage, toujours en thème clair)
    Toutes les tailles sont en « em » relatifs à 1 % de la largeur de la feuille.
    ------------------------------------------------------------------ */

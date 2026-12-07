@@ -6,6 +6,7 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks, type NavLink } from "./nav-links";
+import { SiteSearch } from "./site-search";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
@@ -36,6 +37,7 @@ export async function SiteHeader() {
         <div className="flex flex-1 justify-center">
           <NavLinks links={links} />
         </div>
+        <SiteSearch className="hidden w-56 lg:block xl:w-72" />
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
           {user ? (

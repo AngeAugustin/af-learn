@@ -1,0 +1,145 @@
+import type { HandwrittenNotes } from "./types";
+
+export const aiEngineeringNotes: HandwrittenNotes = {
+  parcours: "ai-engineering",
+  title: "Parcours AI Engineering",
+  intro: [
+    { text: "==Objectif== concevoir, construire et mettre en prod des applis à base de LLM" },
+    { text: "((prérequis : savoir coder, Python idéalement, ligne de commande, maths du lycée))" },
+    { warning: "valider chaque chapitre avec au moins 75 % à l'éval" },
+  ],
+  modules: [
+    {
+      slug: "fondations",
+      title: "Fondations de l'AI Engineer",
+      doodle: "laptop",
+      lines: [
+        { chapter: "le métier → assembler des modèles, pas les entraîner" },
+        { chapter: "Python moderne pour l'IA ((typage, venv, async))" },
+        { chapter: "APIs, HTTP et ++FastAPI++" },
+        { chapter: "outillage pro : Git, tests, logs" },
+      ],
+    },
+    {
+      slug: "machine-learning",
+      title: "Fondamentaux du ML",
+      doodle: "loss-curve",
+      lines: [
+        { chapter: "apprendre à partir des données ((train / test, overfitting))" },
+        { chapter: "réseaux de neurones → descente de gradient" },
+        { chapter: "==tokens== et ==embeddings== = le texte en nombres" },
+      ],
+    },
+    {
+      slug: "comprendre-llm",
+      title: "Comprendre les LLM",
+      doodle: "transformer",
+      doodlePlacement: "inline",
+      lines: [
+        { chapter: "Transformer + !!attention!! ((« Attention is all you need »))" },
+        { chapter: "pré-entraînement → fine-tuning → RLHF = l'assistant" },
+        { chapter: "inférence : température, top-p, contexte, ~~toujours vrai~~ hallucinations" },
+        { chapter: "choisir un modèle : qualité / coût / latence" },
+        { chapter: "multimodal : vision, voix, images" },
+      ],
+    },
+    {
+      slug: "programmer-llm",
+      title: "Programmer avec les LLM",
+      doodle: "json-postit",
+      newSheet: true,
+      lines: [
+        { chapter: "appeler une API ((messages, streaming))" },
+        { chapter: "prompt engineering → rôle, exemples, étapes" },
+        { chapter: "==sorties structurées== + validation (JSON)" },
+        { chapter: "tool use = donner des outils au modèle" },
+        { project: "Projet 1 : tri intelligent des demandes clients" },
+      ],
+    },
+    {
+      slug: "rag",
+      title: "RAG",
+      aside: "Retrieval-Augmented Generation",
+      doodle: "rag-pipeline",
+      doodlePlacement: "inline",
+      lines: [
+        { text: "idée : chercher les bons passages __puis__ répondre avec" },
+        { chapter: "les principes du RAG" },
+        { chapter: "ingestion et chunking ((contextual retrieval))" },
+        { chapter: "recherche vectorielle, ++hybride++, reranking" },
+        { chapter: "RAG avancé + évaluer un RAG" },
+        { chapter: "text-to-SQL et GraphRAG" },
+        { project: "Projet 2 : assistant RAG complet et évalué" },
+      ],
+    },
+    {
+      slug: "agents",
+      title: "Workflows et agents",
+      doodle: "agent-loop",
+      lines: [
+        { chapter: "workflow (chemin fixé) ≠ agent (le modèle décide)" },
+        { chapter: "patterns : chaînage, routage, parallèle, ReAct" },
+        { chapter: "frameworks d'agents en pratique" },
+        { chapter: "==MCP== → M + N au lieu de M × N" },
+        { chapter: "multi-agents et protocole A2A" },
+        { chapter: "agents d'action : navigateur, ordi, code" },
+      ],
+    },
+    {
+      slug: "harness",
+      title: "Harness, contexte et mémoire",
+      newSheet: true,
+      lines: [
+        { text: "harness = tout ce qui entoure le modèle ((boucle, outils, contexte))" },
+        { chapter: "anatomie d'un harness" },
+        { chapter: "!!ingénierie du contexte!! ((lost in the middle !))" },
+        { chapter: "la mémoire des agents" },
+        { chapter: "construire des agents fiables" },
+        { project: "TP : construire mon propre harness" },
+      ],
+    },
+    {
+      slug: "evaluation",
+      title: "Évaluation et observabilité",
+      doodle: "checklist",
+      lines: [
+        { chapter: "fondamentaux des évals → jeu de test d'abord" },
+        { chapter: "==LLM juge== ((attention aux biais))" },
+        { chapter: "évaluer les agents, en continu" },
+        { chapter: "observabilité : traces, coûts, latence" },
+      ],
+    },
+    {
+      slug: "securite",
+      title: "Sécurité et IA responsable",
+      doodle: "shield",
+      lines: [
+        { chapter: "sécurité des applis LLM → !!prompt injection!!" },
+        { chapter: "agents : la trifecta létale" },
+        { chapter: "red teaming + garde-fous" },
+        { chapter: "gouvernance : AI Act, RGPD, NIST" },
+      ],
+    },
+    {
+      slug: "production",
+      title: "Production et coûts",
+      lines: [
+        { chapter: "déployer ((Docker, API, cloud))" },
+        { chapter: "==coûts et latence== ((cache, petits modèles))" },
+        { chapter: "modèles open-weight en local ((vLLM, quantization))" },
+      ],
+    },
+    {
+      slug: "personnalisation",
+      title: "Personnalisation et projet final",
+      lines: [
+        { chapter: "ordre : prompt → RAG → __fine-tuning en dernier__" },
+        { chapter: "LoRA / QLoRA = fine-tuning léger" },
+        { chapter: "données synthétiques, distillation, préférences" },
+        { project: "Projet final : assistant documentaire agentique de prod" },
+      ],
+    },
+  ],
+  remember: "À retenir : comprendre → construire → ==évaluer== → sécuriser → déployer. Pas d'éval = pas de prod.",
+  signoff: "keep building ✓",
+};

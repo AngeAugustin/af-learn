@@ -2,21 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpenText, ChevronDown, ClipboardCheck, Code2, Award } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
-import { getPassedChaptersByParcours, listParcours } from "@/lib/queries";
+import { getPassedChaptersByParcours, listChapterTitles, listModuleTitles, listParcours } from "@/lib/queries";
 import { PASS_THRESHOLD } from "@/lib/quiz";
 import { CourseCard } from "@/components/catalog/course-card";
+import { domainKey } from "@/lib/home";
+import { matchesParcours, searchTerms } from "@/lib/search";
+import { SiteSearch } from "@/components/layout/site-search";
 
 export const metadata: Metadata = { title: "Parcours" };
 export const dynamic = "force-dynamic";
 
-/** Identifiant d'URL d'un domaine : « Sécurité » devient « securite ». */
-const domainKey = (d: string) =>
-  d
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 const FAQ = [
   {
@@ -44,9 +39,11 @@ const PILLARS = [
   { icon: Award, label: "04 · Certification", title: "Attestation de fin de parcours", text: "Délivrée lorsque tous les chapitres du parcours sont validés." },
 ];
 
-export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ domaine?: string; filtre?: string }> }) {
-  const { domaine, filtre } = await searchParams;
-  const [all, user] = await Promise.all([listParcours(), getCurrentUser()]);
+export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ domaine?: string; filtre?: string; q?: string }> }) {
+  const { domaine, filtre, q } = await searchParams;
+  const [all, user, moduleTitles, chapterTitles] = await Promise.all([listParcours(), getCurrentUser(), listModuleTitles(), listChapterTitles()]);
+  const query = (q ?? "").trim().slice(0, 80);
+  const terms = searchTerms(query);
   const passed = user ? await getPassedChaptersByParcours(user.id) : new Map<number, number>();
   const comingSoon = all.filter((p) => p.status === "coming_soon").length;
 
@@ -59,7 +56,8 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   ];
   const active = filtre === "bientot" ? "bientot" : domains.some(([k]) => k === domaine) ? domaine! : "";
   const parcours = all.filter((p) =>
-    active === "bientot" ? p.status === "coming_soon" : active ? domainKey(p.domain) === active : true,
+    (active === "bientot" ? p.status === "coming_soon" : active ? domainKey(p.domain) === active : true) &&
+    matchesParcours(p, terms, [...moduleTitles, ...chapterTitles].filter((t) => t.parcours_id === p.id).map((t) => t.title)),
   );
 
   // Étiquette « Le plus complet » : le parcours publié qui compte le plus de chapitres.
@@ -125,9 +123,18 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
                 );
               })}
             </ul>
-            <p className="text-sm text-fg-muted">
-              {parcours.length} résultat{parcours.length > 1 ? "s" : ""} · gratuits, attestation vérifiable à la clé
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <SiteSearch className="w-full sm:w-72" defaultValue={query} />
+              <p className="text-sm text-fg-muted">
+                {parcours.length} résultat{parcours.length > 1 ? "s" : ""}
+                {query ? <> pour « {query} »</> : " · gratuits, attestation vérifiable à la clé"}
+                {query && (
+                  <Link href="/parcours" className="ml-2 font-semibold text-brand hover:underline">
+                    Effacer
+                  </Link>
+                )}
+              </p>
+            </div>
           </nav>
         </div>
       </section>
@@ -142,7 +149,9 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
             ))}
           </ul>
         ) : (
-          <p className="text-fg-muted">Aucun parcours dans cette catégorie.</p>
+          <p className="text-fg-muted">
+            {query ? <>Aucun parcours ne correspond à « {query} ». Essayez un autre mot, par exemple un métier ou un outil.</> : "Aucun parcours dans cette catégorie."}
+          </p>
         )}
       </section>
 

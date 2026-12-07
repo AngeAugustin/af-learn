@@ -10,6 +10,7 @@ import {
   Clock,
   Layers,
   Lock,
+  NotebookPen,
   Play,
   ShieldCheck,
   Sparkles,
@@ -20,6 +21,7 @@ import {
 import { getCurrentUser } from "@/lib/auth";
 import { getCourse, type ChapterView, type ModuleView } from "@/lib/queries";
 import { getExamSummaries } from "@/lib/memorisation-queries";
+import { getHandwrittenNotes } from "@/lib/handwritten-notes";
 import { percent } from "@/lib/progress";
 import { PASS_THRESHOLD } from "@/lib/quiz";
 import { ChapterStatusBadge } from "@/components/ui/chapter-status";
@@ -144,6 +146,7 @@ export default async function ParcoursPage({ params }: { params: Promise<Params>
   // Modules entièrement verrouillés : affichés en liste compacte, comme dans la maquette
   const openModules = user ? modules.filter((m) => m.chapters.some((c) => c.state !== "locked")) : modules;
   const lockedModules = user ? modules.filter((m) => m.chapters.every((c) => c.state === "locked")) : [];
+  const hasNotes = getHandwrittenNotes(parcours.slug) !== null;
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-12">
@@ -227,6 +230,23 @@ export default async function ParcoursPage({ params }: { params: Promise<Params>
               Progression séquentielle : chaque chapitre se débloque après validation du précédent ({PASS_THRESHOLD} % minimum).
             </p>
           </div>
+          {hasNotes && (
+            <Link
+              href={`/parcours/${parcours.slug}/notes`}
+              className="group flex items-center gap-3 rounded-2xl border border-border bg-bg-elevated px-4 py-3.5 transition hover:border-brand-line hover:bg-bg-muted/60"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <NotebookPen className="size-5" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-fg">Le parcours en notes manuscrites</span>
+                <span className="block text-xs text-fg-muted">
+                  Tous les modules et chapitres résumés sur quelques feuilles de cahier illustrées, à télécharger en PDF.
+                </span>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-fg-subtle transition group-hover:text-brand" aria-hidden />
+            </Link>
+          )}
           {openModules.map((m) => {
             const mi = modules.findIndex((x) => x.id === m.id);
             const passed = m.chapters.filter((c) => c.passed).length;

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { SiteSearch } from "./site-search";
 
 export function MobileMenu({
   links,
@@ -48,6 +49,7 @@ export function MobileMenu({
           id="menu-mobile"
           className="absolute inset-x-0 top-16 border-b border-border bg-bg-elevated px-4 pb-4 pt-2 shadow-card"
         >
+          <SiteSearch className="mb-2 mt-1" />
           {userName && <p className="px-3 py-2 text-xs font-medium text-fg-subtle">Connecté : {userName}</p>}
           <nav className="flex flex-col" aria-label="Navigation mobile">
             {links.map((link) => (
